@@ -60,6 +60,6 @@
   failed_when: false
 
 - name: Start AeroSpace
-  ansible.builtin.command: open -a AeroSpace
+  ansible.builtin.command: open /Applications/AeroSpace.app
   when: aerospace_running.rc != 0
   changed_when: true
