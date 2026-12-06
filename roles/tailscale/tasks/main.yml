@@ -1,0 +1,12 @@
+---
+- name: Ensure LaunchAgents exists
+  ansible.builtin.file:
+    path: "{{ tailscale_launch_agent | dirname }}"
+    state: directory
+    mode: "0755"
+
+- name: Open Tailscale at login
+  ansible.builtin.copy:
+    src: com.andressalazar.tailscale.plist
+    dest: "{{ tailscale_launch_agent }}"
+    mode: "0644"

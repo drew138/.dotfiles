@@ -1,0 +1,10 @@
+---
+- name: Stat the Tailscale LaunchAgent
+  ansible.builtin.stat:
+    path: "{{ tailscale_launch_agent }}"
+  register: tailscale_verify_agent
+
+- name: Check the Tailscale LaunchAgent exists
+  ansible.builtin.assert:
+    that: tailscale_verify_agent.stat.exists
+    fail_msg: "{{ tailscale_launch_agent }} is missing."

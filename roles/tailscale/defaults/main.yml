@@ -1,0 +1,2 @@
+---
+tailscale_launch_agent: "{{ ansible_facts['env']['HOME'] }}/Library/LaunchAgents/com.andressalazar.tailscale.plist"
